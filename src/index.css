@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FFF8F3;
+  --mocha: #5A3E36;
+  --blush: #F4C3C4;
+  --champagne: #F0DD9D;
+  --border: #EBD5D0;
+
+  --surface-paper: #FFFDFB;
+  --mocha-muted: rgba(90, 62, 54, 0.82);
+  --shadow-sm: 0 2px 10px -2px rgba(90, 62, 54, 0.06), 0 1px 3px -1px rgba(90, 62, 54, 0.04);
+  --shadow-md: 0 10px 28px -6px rgba(90, 62, 54, 0.09), 0 4px 10px -2px rgba(90, 62, 54, 0.04);
+  --shadow-lg: 0 20px 44px -12px rgba(90, 62, 54, 0.13), 0 6px 16px -4px rgba(90, 62, 54, 0.05);
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-ivory: #FFF8F3;
+  --color-paper: var(--surface-paper);
+  --color-mocha: var(--mocha);
+  --color-mocha-muted: var(--mocha-muted);
+  --color-blush: var(--blush);
+  --color-champagne: var(--champagne);
+  --color-border: var(--border);
+
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-card: 20px;
+  --radius-shell: 24px;
+  --radius-pill: 16px;
+
+  --shadow-stationery: var(--shadow-sm);
+  --shadow-stationery-md: var(--shadow-md);
+  --shadow-stationery-lg: var(--shadow-lg);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--mocha);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--mocha);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+    color: var(--mocha);
+  }
+
+  ::selection {
+    background-color: var(--blush);
+    color: var(--mocha);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mocha);
+    outline-offset: 2px;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--mocha);
+    box-shadow: 0 0 0 3px rgba(244, 195, 196, 0.72);
+  }
+
+  button:not(:disabled) {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      opacity 150ms ease;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+}
+
+.btn-lift {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease;
+}
+
+.btn-lift:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-lift:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-stationery {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadow-stationery-md {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-stationery-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.recharts-legend-item-text {
+  color: var(--mocha) !important;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 18mm 14mm;
+    @bottom-left {
+      content: 'Marks suggested by AI and verified by faculty. Unverified rows are AI drafts.';
+      font-size: 8pt;
+      color: #5a3e36;
+    }
+    @bottom-right {
+      content: 'Page ' counter(page) ' of ' counter(pages);
+      font-size: 8pt;
+      color: #5a3e36;
+    }
+  }
+
+  html,
+  body {
+    background: #fff8f3 !important;
+    color: #5a3e36 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  aside,
+  header,
+  nav[aria-label='Mobile navigation'],
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .shadow-stationery,
+  .shadow-stationery-md,
+  .shadow-stationery-lg {
+    box-shadow: none !important;
+  }
+
+  .rounded-3xl,
+  .rounded-2xl {
+    break-inside: avoid;
+    border-color: #d6beb8 !important;
+  }
+
+  .print-allow-break {
+    break-inside: auto !important;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}

@@ -1,0 +1,15 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment variables (never commit API keys)
+.env
+.env.*
+!.env.example
+
+# Editor & OS
+.DS_Store
+*.log
+npm-debug.log*
